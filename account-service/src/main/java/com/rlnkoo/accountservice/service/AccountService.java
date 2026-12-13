@@ -23,7 +23,7 @@ public class AccountService {
     private static final SecureRandom secureRandom = new SecureRandom();
 
     public AccountResponse createAccount(CreateAccountRequest request) {
-        log.info("Create account request={}", request);
+        log.info("Create account request = {}", request);
 
         if (accountRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Account already exists");

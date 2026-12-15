@@ -19,9 +19,8 @@
         <module name="api-gateway" />
         <module name="payment-service" />
         <module name="notification-service" />
-        <module name="fraud-detection-service" />
       </profile>
-      <profile name="Annotation profile for transaction-service" enabled="true">
+      <profile name="Annotation profile for fraud-detection-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -30,6 +29,7 @@
         </processorPath>
         <module name="account-service" />
         <module name="transaction-service" />
+        <module name="fraud-detection-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>

@@ -181,7 +181,6 @@ public class TransactionService {
         completeTransaction(transaction);
     }
 
-
     private TransactionResponse mapToResponse(Transaction transaction) {
         return  TransactionResponse.builder()
                 .id(transaction.getId())

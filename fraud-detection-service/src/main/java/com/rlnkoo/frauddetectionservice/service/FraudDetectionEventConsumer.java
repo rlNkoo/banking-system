@@ -22,7 +22,7 @@ public class FraudDetectionEventConsumer {
         try {
             fraudDetectionService.checkTransaction(payload);
         } catch (Exception e) {
-
+            log.error("Failed to process transaction.initiated event - {}", e.getMessage());
         }
     }
 }

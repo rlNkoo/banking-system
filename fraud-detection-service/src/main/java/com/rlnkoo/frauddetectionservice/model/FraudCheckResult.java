@@ -12,6 +12,5 @@ import lombok.NoArgsConstructor;
 public class FraudCheckResult {
 
     private boolean fraud;
-
     private String reason;
 }

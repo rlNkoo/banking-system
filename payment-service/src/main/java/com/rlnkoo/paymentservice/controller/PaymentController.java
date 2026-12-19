@@ -1,5 +1,6 @@
 package com.rlnkoo.paymentservice.controller;
 
+import com.razorpay.RazorpayException;
 import com.rlnkoo.paymentservice.dto.CreatePaymentRequest;
 import com.rlnkoo.paymentservice.dto.PaymentOrderResponse;
 import com.rlnkoo.paymentservice.service.PaymentService;
@@ -24,7 +25,7 @@ public class PaymentController {
     private final PaymentService paymentService;
 
     @PostMapping("/create-order")
-    public ResponseEntity<PaymentOrderResponse> createPaymentOrder(@Valid @RequestBody CreatePaymentRequest request) {
+    public ResponseEntity<PaymentOrderResponse> createPaymentOrder(@Valid @RequestBody CreatePaymentRequest request) throws RazorpayException {
         return ResponseEntity.status(HttpStatus.CREATED).body(paymentService.createPaymentOrder(request));
     }
 

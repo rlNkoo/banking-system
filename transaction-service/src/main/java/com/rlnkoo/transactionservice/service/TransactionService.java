@@ -6,6 +6,7 @@ import com.rlnkoo.transactionservice.dto.TransferRequest;
 import com.rlnkoo.transactionservice.entity.Transaction;
 import com.rlnkoo.transactionservice.entity.TransactionStatus;
 import com.rlnkoo.transactionservice.entity.TransactionType;
+import com.rlnkoo.transactionservice.event.TransactionCompletedEvent;
 import com.rlnkoo.transactionservice.event.TransactionInitiatedEvent;
 import com.rlnkoo.transactionservice.repository.TransactionRepository;
 import lombok.RequiredArgsConstructor;
@@ -157,8 +158,27 @@ public class TransactionService {
         transaction.setCompletedAt(LocalDateTime.now());
         transactionRepository.save(transaction);
 
+        TransactionCompletedEvent  completedEvent = TransactionCompletedEvent.builder()
+                .transactionId(transaction.getId())
+                .senderAccountNumber(transaction.getSenderAccountNumber())
+                .receiverAccountNumber(transaction.getReceiverAccountNumber())
+                .amount(transaction.getAmount())
+                .description(transaction.getDescription())
+                .build();
 
+        kafkaTemplate.send(TRANSACTION_COMPLETED_TOPIC, transaction.getId(), completedEvent);
+        log.info("SAGA COMPLETE - Transaction {} completed", transaction.getId());
+    }
 
+    public void processCleanResult(String transactionId) {
+        Transaction transaction = transactionRepository.findById(transactionId)
+                .orElseThrow(() -> new RuntimeException("Transaction not found"));
+
+        if (transaction.getStatus() != TransactionStatus.PROCESSING) {
+            log.warn("Transaction {} not PROCESSING - skipping", transactionId);
+            return;
+        }
+        completeTransaction(transaction);
     }
 
 

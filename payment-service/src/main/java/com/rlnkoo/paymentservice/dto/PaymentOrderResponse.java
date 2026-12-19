@@ -1,4 +1,4 @@
-package com.rlnkoo.paymentservice.entity.dto;
+package com.rlnkoo.paymentservice.dto;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
